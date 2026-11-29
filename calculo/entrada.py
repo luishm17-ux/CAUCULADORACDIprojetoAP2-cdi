@@ -10,8 +10,7 @@ matemáticas simples chegam ao interpretador.
 from __future__ import annotations
 
 import re
-from concurrent.futures import ThreadPoolExecutor
-from concurrent.futures import TimeoutError as TempoEsgotado
+import threading
 
 import sympy as sp
 from sympy.parsing.sympy_parser import (
@@ -171,17 +170,23 @@ def com_limite_de_tempo(funcao, *args, segundos: float = 15.0, **kwargs):
     """Executa ``funcao`` e desiste se demorar mais que ``segundos``.
 
     Algumas expressões deixam o SymPy calculando por muito tempo. Em vez de o
-    aplicativo travar, devolvemos um erro amigável. (A thread de fundo não pode
-    ser interrompida à força, mas a interface continua responsiva.)
+    aplicativo travar, devolvemos um erro amigável. A execução roda em uma
+    thread *daemon*: ela não pode ser interrompida à força, mas também não
+    impede o programa de encerrar nem congela a interface.
     """
-    # Sem "with": o bloco with espera a thread terminar e anularia o limite.
-    pool = ThreadPoolExecutor(max_workers=1)
-    futuro = pool.submit(funcao, *args, **kwargs)
-    try:
-        return futuro.result(timeout=segundos)
-    except TempoEsgotado as erro:
-        raise ErroDeEntrada(
-            "O cálculo demorou demais e foi cancelado. Tente uma expressão mais simples."
-        ) from erro
-    finally:
-        pool.shutdown(wait=False, cancel_futures=True)
+    saida: dict = {}
+
+    def alvo() -> None:
+        try:
+            saida["valor"] = funcao(*args, **kwargs)
+        except BaseException as erro:  # noqa: BLE001 - repassado ao chamador
+            saida["erro"] = erro
+
+    thread = threading.Thread(target=alvo, daemon=True)
+    thread.start()
+    thread.join(segundos)
+    if thread.is_alive():
+        raise ErroDeEntrada("O cálculo demorou demais e foi cancelado. Tente uma expressão mais simples.")
+    if "erro" in saida:
+        raise saida["erro"]
+    return saida["valor"]
