@@ -16,22 +16,46 @@ import sympy as sp  # noqa: E402
 from .entrada import x  # noqa: E402
 from .funcoes import amostrar, avaliar, formatar_numero  # noqa: E402
 
-COR_F = "#1f5fbf"
-COR_D = "#e07b00"
-COR_AREA = "#2e9e5b"
-COR_NEGATIVA = "#c0392b"
-COR_DESTAQUE = "#7b2cbf"
-COR_APOIO = "#6b7280"
+COR_F = "#2563eb"
+COR_D = "#f97316"
+COR_AREA = "#10b981"
+COR_NEGATIVA = "#ef4444"
+COR_DESTAQUE = "#7c3aed"
+COR_APOIO = "#9ca3af"
+COR_TEXTO = "#111827"
+COR_SUAVE = "#6b7280"
+COR_GRADE = "#eceef2"
+
+# Estilo minimalista, o mesmo da interface: fundo branco, grade discreta, sem moldura.
+plt.rcParams.update(
+    {
+        "figure.facecolor": "white",
+        "axes.facecolor": "white",
+        "axes.edgecolor": "#d1d5db",
+        "axes.labelcolor": COR_SUAVE,
+        "axes.titleweight": "semibold",
+        "axes.titlesize": 11,
+        "xtick.color": COR_SUAVE,
+        "ytick.color": COR_SUAVE,
+        "font.size": 9.5,
+        "legend.frameon": False,
+        "lines.solid_capstyle": "round",
+    }
+)
 
 
 def _preparar(ax, titulo: str | None = None) -> None:
-    ax.grid(True, alpha=0.25)
-    ax.axhline(0, color="#374151", lw=0.9)
-    ax.axvline(0, color="#374151", lw=0.9)
+    ax.grid(True, color=COR_GRADE, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.axhline(0, color=COR_APOIO, lw=0.9, zorder=1)
+    ax.axvline(0, color=COR_APOIO, lw=0.9, zorder=1)
     for lado in ("top", "right"):
         ax.spines[lado].set_visible(False)
+    for lado in ("left", "bottom"):
+        ax.spines[lado].set_color("#d1d5db")
+    ax.tick_params(length=0)
     if titulo:
-        ax.set_title(titulo, fontsize=11)
+        ax.set_title(titulo, fontsize=11, loc="left", color=COR_TEXTO, pad=10)
     ax.set_xlabel("x")
 
 
@@ -69,7 +93,7 @@ def grafico_funcao(expr: sp.Expr, xmin: float, xmax: float, titulo: str | None =
     """Gráfico simples de f(x); ``ponto`` marca uma entrada e sua saída."""
     fig, ax = _figura()
     xs, ys = _curva(expr, xmin, xmax)
-    ax.plot(xs, ys, color=COR_F, lw=2, label=f"f(x) = {sp.sstr(expr)}")
+    ax.plot(xs, ys, color=COR_F, lw=2.4, label="f(x) = " + sp.sstr(expr).replace("**", "^"))
     ax.set_ylim(*_limites_y(ys))
     ax.set_xlim(xmin, xmax)
     if ponto is not None:
@@ -101,7 +125,7 @@ def grafico_catalogo(resultados, colunas: int = 4):
             h = next((-float(lg.args[0].subs(x, 0)) for lg in r.expr.atoms(sp.log) if lg.has(x)), 0.0)
             xmin, xmax = h + 0.05, h + 8.0
         xs, ys = _curva(r.expr, xmin, xmax, 500)
-        ax.plot(xs, ys, color=COR_F, lw=1.8)
+        ax.plot(xs, ys, color=COR_F, lw=2.0)
         ax.set_ylim(*_limites_y(ys))
         _preparar(ax, r.tipo)
         ax.set_xlabel("")
@@ -124,7 +148,7 @@ def grafico_limite(r, largura_janela: float | None = None):
     if r.ponto_e_infinito:
         xmin, xmax = (1.0, 60.0) if r.ponto == sp.oo else (-60.0, -1.0)
         xs, ys = _curva(expr, xmin, xmax)
-        ax.plot(xs, ys, color=COR_F, lw=2, label="f(x)")
+        ax.plot(xs, ys, color=COR_F, lw=2.4, label="f(x)")
         if r.status == "existe":
             ax.axhline(float(r.valor), color=COR_DESTAQUE, ls="--", lw=1.5, label=f"y = {formatar_numero(r.valor, True)} (assíntota)")
         ax.set_ylim(*_limites_y(ys, np.array([float(r.valor)]) if r.status == "existe" else None))
@@ -137,8 +161,8 @@ def grafico_limite(r, largura_janela: float | None = None):
         # separa os dois lados para não ligar a curva através de uma descontinuidade
         esq = np.where(xs < a, ys, np.nan)
         dir_ = np.where(xs > a, ys, np.nan)
-        ax.plot(xs, esq, color=COR_F, lw=2, label="f(x)")
-        ax.plot(xs, dir_, color=COR_F, lw=2)
+        ax.plot(xs, esq, color=COR_F, lw=2.4, label="f(x)")
+        ax.plot(xs, dir_, color=COR_F, lw=2.4)
         ax.axvline(a, color=COR_APOIO, ls=":", lw=1.2)
         y_lo, y_hi = _limites_y(ys)
         ax.set_ylim(y_lo, y_hi)
@@ -188,7 +212,7 @@ def grafico_derivada(expr: sp.Expr, derivada: sp.Expr, xmin: float, xmax: float,
     """Dois painéis: f(x) com a reta tangente e f'(x) com o valor da inclinação."""
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.0, 6.2), dpi=110, sharex=True)
     xs, ys = _curva(expr, xmin, xmax)
-    ax1.plot(xs, ys, color=COR_F, lw=2, label="f(x)")
+    ax1.plot(xs, ys, color=COR_F, lw=2.4, label="f(x)")
     y_lo, y_hi = _limites_y(ys)
     if tangente is not None and ponto is not None:
         _, yt = amostrar(tangente, xmin, xmax, 400)
@@ -205,7 +229,7 @@ def grafico_derivada(expr: sp.Expr, derivada: sp.Expr, xmin: float, xmax: float,
     ax1.legend(loc="best", fontsize=8)
 
     xd, yd = _curva(derivada, xmin, xmax)
-    ax2.plot(xd, yd, color=COR_D, lw=2, label="f′(x)")
+    ax2.plot(xd, yd, color=COR_D, lw=2.4, label="f′(x)")
     ax2.set_ylim(*_limites_y(yd))
     if ponto is not None:
         m, _ = avaliar(derivada, float(ponto))
@@ -229,7 +253,7 @@ def grafico_integral(expr: sp.Expr, a: float, b: float, titulo: str | None = Non
     fig, ax = _figura()
     folga = max((b - a) * 0.25, 0.5)
     xs, ys = _curva(expr, a - folga, b + folga, 1500)
-    ax.plot(xs, ys, color=COR_F, lw=2, label="f(x)")
+    ax.plot(xs, ys, color=COR_F, lw=2.4, label="f(x)")
     dentro = (xs >= a) & (xs <= b)
     y0 = np.where(dentro, ys, np.nan)
     ax.fill_between(xs, 0, y0, where=np.isfinite(y0) & (y0 >= 0), color=COR_AREA, alpha=0.35, label="área positiva")
@@ -249,7 +273,7 @@ def grafico_riemann(expr: sp.Expr, a: float, b: float, n: int = 8, tipo: str = "
     """Retângulos de uma soma de Riemann sobre o gráfico de f."""
     fig, ax = _figura()
     xs, ys = _curva(expr, a, b, 800)
-    ax.plot(xs, ys, color=COR_F, lw=2, label="f(x)")
+    ax.plot(xs, ys, color=COR_F, lw=2.4, label="f(x)")
     h = (b - a) / n
     fn = sp.lambdify(x, expr, modules=["numpy"])
     esquerdas = a + h * np.arange(n)
