@@ -7,7 +7,7 @@ import streamlit as st
 
 from interface import aba_completa, aba_derivadas, aba_funcoes, aba_integrais, aba_limites
 from interface.componentes import seletor
-from interface.estilo import aplicar_estilo, cabecalho, passo, rodape
+from interface.estilo import aplicar_destaque, aplicar_estilo, cabecalho, passo, rodape
 
 INTEGRANTES = ["Luís Henrique", "Arthur Cauê", "Pedro Ramon"]
 
@@ -26,6 +26,7 @@ cabecalho()
 
 passo(1, "O que você quer calcular?")
 escolha = seletor("Tipo de cálculo", list(CALCULOS), "calculo")
+aplicar_destaque(escolha)
 modulo, apoio = CALCULOS[escolha]
 st.caption(apoio)
 
