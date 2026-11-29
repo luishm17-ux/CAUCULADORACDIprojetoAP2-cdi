@@ -1,19 +1,21 @@
-# 📐 Laboratório de Cálculo
+# 📐 Calculadora Inteligente de CDI
 
 **Projeto Final de CDI (AP2) — Engenharia de Software — Unicatólica RN — 2026.2**
 
-Aplicação web que **resolve e explica funções, limites, derivadas e integrais**: o usuário digita uma função
-(ou escolhe um exemplo pronto) e recebe o resultado, o **passo a passo das regras**, um **gráfico** e uma
-**interpretação** do que o resultado significa.
+Aplicação web em que o usuário **escolhe o tipo de cálculo, informa os valores** e recebe a solução de
+**funções, limites, derivadas e integrais** com o **passo a passo das regras**, **gráficos** e uma
+**explicação em linguagem simples** do que o resultado significa. Visual minimalista, pensado para estudar sem distração.
+
+O fluxo é sempre o mesmo, em três passos numerados na tela: **① o que calcular → ② informar os valores → ③ resultado.**
+Além dos quatro módulos, o modo **Visão geral** resolve uma única função nos quatro módulos de uma vez.
 
 ## Integrantes
 
 | Nome | Matrícula |
 |------|-----------|
-| _[preencher: nome do integrante 1]_ | _[matrícula]_ |
-| _[preencher: nome do integrante 2]_ | _[matrícula]_ |
-| _[preencher: nome do integrante 3]_ | _[matrícula]_ |
-| _[preencher: nome do integrante 4]_ | _[matrícula]_ |
+| Luís Henrique | _[matrícula]_ |
+| Arthur Cauê | _[matrícula]_ |
+| Pedro Ramon | _[matrícula]_ |
 
 Turma B — segunda-feira, 19h–22h15.
 
@@ -53,7 +55,7 @@ Outras formas de executar e validar:
 ```bash
 python demo.py                     # roda os 4 módulos no terminal, com 43 conferências automáticas
 python demo.py --imagens           # idem e salva os gráficos em docs/img/
-python -m pytest                   # 161 testes (módulos + interface)
+python -m pytest                   # 164 testes (módulos + interface)
 ```
 
 A saída completa do `demo.py` está em [`docs/saida_demo.txt`](docs/saida_demo.txt).
@@ -71,8 +73,13 @@ projeto-cdi/
 │   ├── derivadas.py           Aula 3 — motor de derivação por regras
 │   ├── integrais.py           Aula 4 — motor de integração por regras, integral definida
 │   └── graficos.py            gráficos (matplotlib)
-├── interface/                 uma aba Streamlit por módulo
-├── tests/                     161 testes automatizados
+├── interface/                 telas Streamlit
+│   ├── estilo.py              identidade visual minimalista (CSS, cabeçalho, passos, rodapé)
+│   ├── componentes.py         campos, seletor, mensagens de erro e peças reaproveitadas
+│   ├── aba_funcoes.py · aba_limites.py · aba_derivadas.py · aba_integrais.py   um módulo por tela
+│   └── aba_completa.py        "Visão geral": uma função nos quatro módulos
+├── .streamlit/config.toml     tema claro (cores e tipografia)
+├── tests/                     164 testes automatizados
 └── docs/                      saída do demo, capturas de tela e registro de uso de IA
 ```
 
@@ -167,7 +174,7 @@ limites iguais (0), limites invertidos (troca de sinal), função que muda de si
 
 ## Validação e tratamento de entradas inválidas
 
-* **161 testes automatizados** (`python -m pytest`): cada regra de derivação/integração, cada caso de existência
+* **164 testes automatizados** (`python -m pytest`): cada regra de derivação/integração, cada caso de existência
   e inexistência de limites, fórmulas de domínio/imagem conferidas numericamente e a interface (via `streamlit.testing`).
 * **`demo.py`**: 43 conferências ponta a ponta (código de saída ≠ 0 se alguma falhar).
 * **Entradas inválidas**: texto vazio, parênteses abertos, variável desconhecida, divisão por zero, expoentes gigantes,
@@ -184,6 +191,10 @@ limites iguais (0), limites invertidos (troca de sinal), função que muda de si
 | Derivadas | Integrais |
 |-----------|-----------|
 | ![Derivadas](docs/img/ui_03_derivadas.png) | ![Integrais](docs/img/ui_04_integrais.png) |
+
+| Visão geral (uma função, quatro módulos) |
+|------------------------------------------|
+| ![Visão geral](docs/img/ui_05_visao_geral.png) |
 
 ## Uso de Inteligência Artificial
 

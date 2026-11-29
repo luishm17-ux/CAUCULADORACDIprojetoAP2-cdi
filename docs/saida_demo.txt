@@ -21,6 +21,8 @@ MÓDULO 1 — FUNÇÕES (Aula 1): 8 tipos, domínio, imagem, tabela
      x =   1.0   f(x) = 0.0
      x =   2.0   f(x) = 0.6931471805599453
      x =   3.0   f(x) = 1.0986122886681098
+findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
+findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
    (gráfico salvo em docs/img/01_funcoes_catalogo.png)
 
 ==============================================================================

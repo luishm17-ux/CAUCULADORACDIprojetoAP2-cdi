@@ -19,7 +19,7 @@
 | **Objetivo** | Entender o enunciado da AP2 e decidir o escopo do projeto |
 | **Texto do prompt** | (1) "estou querendo fazer um projeto da faculdade"; (2) "vou te mandar um documento que explica tudo" + anexo `Projeto_CDI_AP2.pdf` (guia de desenvolvimento, entrega e avaliação). |
 | **Resultado** | A IA leu o guia e fez quatro perguntas de escopo: turma, tema, tecnologia e formato (individual/equipe). |
-| **Ajustes** | Respostas do integrante: **Turma B**; tema "o programa resolve funções, limites, derivadas e integrais, apresentando gráficos e explicações"; tecnologia **Python + Streamlit + SymPy**; **equipe** (até 4 alunos). |
+| **Ajustes** | Respostas do integrante: **Turma B**; tema "o programa resolve funções, limites, derivadas e integrais, apresentando gráficos e explicações"; tecnologia **Python + Streamlit + SymPy**; **equipe** (até 4 alunos; o grupo tem 3 integrantes: Luís Henrique, Arthur Cauê e Pedro Ramon). |
 | **Validação humana** | Escolhas feitas pelo próprio integrante. |
 
 ## Prompt 2 — Construção do repositório
@@ -29,7 +29,7 @@
 | **Ferramenta** | Claude (agente com acesso a terminal e arquivos) |
 | **Objetivo** | Construir o projeto completo atendendo ao guia: quatro módulos, testes, interface, README e histórico de commits |
 | **Texto do prompt** | As respostas do Prompt 1 (Turma B, tema, Python+Streamlit+SymPy, equipe). A IA então planejou e executou o trabalho sozinha, sem novos prompts. |
-| **Resultado** | Repositório com `calculo/` (lógica), `interface/` + `app.py` (Streamlit), `tests/` (161 testes), `demo.py`, README e este registro, em commits progressivos. |
+| **Resultado** | Repositório com `calculo/` (lógica), `interface/` + `app.py` (Streamlit), `tests/` (164 testes), `demo.py`, README e este registro, em commits progressivos. |
 
 ### Ajustes e correções feitos durante o desenvolvimento
 
@@ -44,10 +44,22 @@ Problemas encontrados pelos testes e corrigidos pela IA (fica registrado para mo
 
 ### Validação automática (feita pelo código)
 
-* `python -m pytest` → **161 testes passando** (regras de derivação e integração, limites com e sem existência, domínio/imagem, interface).
+* `python -m pytest` → **164 testes passando** (regras de derivação e integração, limites com e sem existência, domínio/imagem, interface).
 * `python demo.py` → **43 conferências**, 0 falhas (saída em `docs/saida_demo.txt`).
 * Derivadas conferidas contra `sympy.diff`; primitivas conferidas **derivando de volta**; integrais definidas conferidas com `scipy.integrate.quad`.
-* A aplicação foi aberta em um navegador real (Chrome) e as quatro abas foram exercitadas (capturas em `docs/img/ui_*.png`).
+* A aplicação foi aberta em um navegador real (Chrome) e os quatro módulos e a Visão geral foram exercitados (capturas em `docs/img/ui_*.png`).
+
+---
+
+## Prompt 3 — Novo nome, visual minimalista e fluxo guiado
+
+| Campo | Conteúdo |
+|-------|----------|
+| **Ferramenta** | Claude (agente com acesso a terminal e arquivos) |
+| **Objetivo** | Renomear o projeto e redesenhar a interface para ficar bonita, minimalista e fácil de usar |
+| **Texto do prompt** | "Baseado no pdf que explica o projeto, eu quero que você faça: Calculadora inteligente de CDI. Um sistema em que o usuário escolhe o tipo de cálculo e informa os valores. O programa resolve funções, limites, derivadas e integrais, apresentando gráficos e explicações. Obs: deixe uma estética bonita e minimalista para facilitar a compreensão e usabilidade. Uma informação que eu esqueci de falar: Meu grupo é composto por três pessoas, são elas: Luís Henrique, Arthur Cauê, Pedro Ramon" |
+| **Resultado** | Projeto renomeado para **Calculadora Inteligente de CDI**; fluxo em três passos (o que calcular → valores → resultado); seletor único de módulo; novo modo **Visão geral**; tema claro e CSS próprio (`interface/estilo.py`, `.streamlit/config.toml`); gráficos com paleta única; rodapé com os três integrantes; testes de interface atualizados (164 testes no total). |
+| **Ajustes** | Conferidas capturas de tela reais: removida a caixa-alta forçada nos rótulos, integrais com soma agora mostram parênteses (`∫ (x² + 1) dx`), legenda do gráfico usa `^` em vez de `**`, e o exemplo da Visão geral passou a usar um ponto de limite mais ilustrativo. |
 
 ---
 
@@ -55,10 +67,10 @@ Problemas encontrados pelos testes e corrigidos pela IA (fica registrado para mo
 
 Marque somente o que vocês realmente fizeram.
 
-- [ ] Executamos `streamlit run app.py` no nosso computador e testamos as quatro abas.
+- [ ] Executamos `streamlit run app.py` no nosso computador e testamos os quatro módulos e a Visão geral.
 - [ ] Rodamos `python -m pytest` e `python demo.py` e vimos o resultado.
 - [ ] Resolvemos **à mão** pelo menos um exemplo de cada módulo e comparamos com o programa
   (ex.: limite de `(x²−1)/(x−1)` em 1; derivada de `x²·sen(x)`; integral de `2x·eˣ²`; integral definida de `x²` em [0, 3]).
 - [ ] Lemos o código de `calculo/derivadas.py` e `calculo/integrais.py` e sabemos explicar como as regras são aplicadas.
-- [ ] Preenchemos nomes e matrículas dos integrantes no README.
+- [ ] Preenchemos as matrículas de Luís Henrique, Arthur Cauê e Pedro Ramon no README.
 - Observações / correções que fizemos: _[escrever aqui]_
