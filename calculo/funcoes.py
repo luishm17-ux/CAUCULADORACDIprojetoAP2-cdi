@@ -15,6 +15,7 @@ amplitude da senoide etc.); os testes conferem essas fórmulas numericamente.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 import sympy as sp
@@ -27,8 +28,12 @@ from .entrada import ErroDeEntrada, com_limite_de_tempo, x
 # --------------------------------------------------------------------------- #
 
 
-def formatar_numero(valor) -> str:
-    """Número com vírgula decimal, sem zeros inúteis (1,75 ; 3 ; −2)."""
+def formatar_numero(valor, aproximar: bool = False) -> str:
+    """Número com vírgula decimal, sem zeros inúteis (1,75 ; 3 ; −2).
+
+    Com ``aproximar=True``, constantes irracionais ganham o valor aproximado:
+    ``e ≈ 2,7183``.
+    """
     valor = sp.sympify(valor)
     if valor == sp.oo:
         return "+∞"
@@ -39,8 +44,10 @@ def formatar_numero(valor) -> str:
     elif valor.is_number and valor.is_real and (valor.is_Rational or valor.is_Float):
         texto = f"{float(valor):.4f}".rstrip("0").rstrip(".")
     else:
-        texto = sp.sstr(valor).replace("pi", "π").replace("*", "·")
-    return texto.replace("-", "−").replace(".", ",")
+        texto = re.sub(r"\bE\b", "e", sp.sstr(valor)).replace("pi", "π").replace("*", "·")
+        if aproximar and valor.is_number and valor.is_real:
+            texto += f" ≈ {float(valor):.4f}".replace(".", ",")
+    return texto.replace("-", "−").replace(".", ",") if "≈" not in texto else texto.replace("-", "−")
 
 
 def formatar_conjunto(conjunto) -> str:
