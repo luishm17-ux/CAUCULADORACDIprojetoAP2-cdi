@@ -119,7 +119,7 @@ def _definida() -> None:
         st.dataframe(tabela, hide_index=True)
         c1, c2 = st.columns(2)
         n = c1.slider("Número de retângulos", 2, 60, 8, key="def_n")
-        tipo = c2.selectbox("Tipo de soma", ["ponto_medio", "esquerda", "direita"], key="def_tipo", format_func=lambda t: t.replace("_", " "))
+        tipo = c2.selectbox("Tipo de soma", ["ponto_medio", "esquerda", "direita"], key="def_tipo", format_func=lambda t: "ponto médio" if t == "ponto_medio" else t)
         mostrar_figura(graficos.grafico_riemann(expr, af, bf, int(n), tipo))
 
 

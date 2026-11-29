@@ -263,7 +263,7 @@ def grafico_riemann(expr: sp.Expr, a: float, b: float, n: int = 8, tipo: str = "
     cores = [COR_AREA if v >= 0 else COR_NEGATIVA for v in alturas]
     ax.bar(esquerdas, alturas, width=h, align="edge", color=cores, alpha=0.35, edgecolor="#374151", lw=0.8, label=f"{n} retângulos")
     ax.set_ylim(*_limites_y(ys, alturas, np.array([0.0])))
-    _preparar(ax, f"Soma de Riemann ({tipo.replace('_', ' ')}) com n = {n}")
+    _preparar(ax, f"Soma de Riemann ({'ponto médio' if tipo == 'ponto_medio' else tipo}) com n = {n}")
     ax.set_ylabel("f(x)")
     ax.legend(loc="best", fontsize=8)
     fig.tight_layout()

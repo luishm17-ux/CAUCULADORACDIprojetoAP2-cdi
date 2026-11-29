@@ -1,0 +1,186 @@
+
+==============================================================================
+MÓDULO 1 — FUNÇÕES (Aula 1): 8 tipos, domínio, imagem, tabela
+==============================================================================
+   Constante       f(x) = 3                      Dom = ℝ          Im = {3}
+   Afim            f(x) = 2*x + 1                Dom = ℝ          Im = ℝ
+   Linear          f(x) = 3*x                    Dom = ℝ          Im = ℝ
+   Quadrática      f(x) = x^2 - 4*x + 3          Dom = ℝ          Im = [−1; +∞)
+   Modular         f(x) = Abs(x - 1)             Dom = ℝ          Im = [0; +∞)
+   Exponencial     f(x) = 2^x                    Dom = ℝ          Im = (0; +∞)
+   Logarítmica     f(x) = log(x)/log(2)          Dom = (0; +∞)    Im = ℝ
+   Trigonométrica  f(x) = 2*sin(x)               Dom = ℝ          Im = [−2; 2]
+   [OK] pelo menos 5 tipos distintos implementados (são 8)
+
+   Entrada x = 5 em x**2 - 4*x + 3  ->  saída f(5) = 8.0
+   [OK] f(5) = 5² − 4·5 + 3 = 8
+
+   Tabela de valores de f(x) = ln(x) (None = fora do domínio):
+     x =  -1.0   f(x) = None
+     x =   0.0   f(x) = None
+     x =   1.0   f(x) = 0.0
+     x =   2.0   f(x) = 0.6931471805599453
+     x =   3.0   f(x) = 1.0986122886681098
+   (gráfico salvo em docs/img/01_funcoes_catalogo.png)
+
+==============================================================================
+MÓDULO 2 — LIMITES (Aula 2): laterais, infinitos, inexistência, continuidade
+==============================================================================
+
+   lim x→1   (x^2 - 1)/(x - 1)        = 2   [existe]
+      - Limite pela esquerda (x → 1⁻): 2.
+      - Limite pela direita (x → 1⁺): 2.
+      - Os limites laterais são finitos e iguais.
+      - Continuidade: Descontinuidade removível: o limite existe, mas f(a) não está definida. Definir f(a) = 2 eliminaria a falha.
+   [OK] resultado esperado (existe)
+   (gráfico salvo em docs/img/02_limite_removivel.png)
+
+   lim x→0   sin(x)/x                 = 1   [existe]
+      - Limite pela esquerda (x → 0⁻): 1.
+      - Limite pela direita (x → 0⁺): 1.
+      - Os limites laterais são finitos e iguais.
+      - Continuidade: Descontinuidade removível: o limite existe, mas f(a) não está definida. Definir f(a) = 1 eliminaria a falha.
+   [OK] resultado esperado (existe)
+
+   lim x→0   1/x                      = não existe   [nao_existe]
+      - Limite pela esquerda (x → 0⁻): −∞.
+      - Limite pela direita (x → 0⁺): +∞.
+      - Os limites laterais são diferentes (um deles é infinito).
+      - Continuidade: Descontinuidade infinita: o gráfico tem assíntota vertical em x = a.
+   [OK] resultado esperado (nao_existe)
+   (gráfico salvo em docs/img/02_limite_assintota.png)
+
+   lim x→0   1/x^2                    = +∞   [infinito]
+      - Limite pela esquerda (x → 0⁻): +∞.
+      - Limite pela direita (x → 0⁺): +∞.
+      - As duas laterais tendem ao mesmo infinito: o limite não é um número real, mas a função cresce (ou decresce) sem limite — há uma assíntota vertical.
+      - Continuidade: Descontinuidade infinita: o gráfico tem assíntota vertical em x = a.
+   [OK] resultado esperado (infinito)
+
+   lim x→0   abs(x)/x                 = não existe   [nao_existe]
+      - Limite pela esquerda (x → 0⁻): −1.
+      - Limite pela direita (x → 0⁺): 1.
+      - Os limites laterais são finitos, porém diferentes (salto).
+      - Continuidade: Descontinuidade de salto: os limites laterais existem, mas são diferentes.
+   [OK] resultado esperado (nao_existe)
+   (gráfico salvo em docs/img/02_limite_salto.png)
+
+   lim x→0   sin(1/x)                 = não existe   [nao_existe]
+      - Limite pela esquerda (x → 0⁻): não existe (a função oscila).
+      - Limite pela direita (x → 0⁺): não existe (a função oscila).
+      - A função oscila infinitas vezes perto do ponto e não se aproxima de nenhum valor.
+      - Continuidade: Descontinuidade essencial: a função oscila perto de a.
+   [OK] resultado esperado (nao_existe)
+
+   lim x→oo  (3*x^2 + 1)/(x^2 + 4)    = 3   [existe]
+      - Limite quando x → +∞: 3.
+      - Para valores de x muito grandes, f(x) se aproxima de 3: a reta y = 3 é uma assíntota horizontal.
+   [OK] resultado esperado (existe)
+   (gráfico salvo em docs/img/02_limite_infinito.png)
+
+   lim x→oo  (1 + 1/x)^x              = e ≈ 2,7183   [existe]
+      - Limite quando x → +∞: e ≈ 2,7183.
+      - Para valores de x muito grandes, f(x) se aproxima de e: a reta y = e é uma assíntota horizontal.
+   [OK] resultado esperado (existe)
+
+   lim x→0   sqrt(x)                  = não existe   [nao_existe]
+      - Limite pela esquerda (x → 0⁻): não existe (função não definida desse lado).
+      - Limite pela direita (x → 0⁺): 0.
+      - A função não está definida em um dos lados do ponto, então o limite bilateral não existe (só faz sentido falar do limite lateral do outro lado).
+      - Continuidade: Contínua à direita de a (a é o extremo esquerdo do domínio).
+   [OK] resultado esperado (nao_existe)
+
+   Propriedades dos limites (f = x²+1, g = 3x−2, x→2):
+      Soma: lim(f+g) = lim f + lim g                           9 = 9    
+   [OK] propriedade confere
+      Diferença: lim(f−g) = lim f − lim g                      1 = 1    
+   [OK] propriedade confere
+      Múltiplo constante: lim(3·f) = 3·lim f                  15 = 15   
+   [OK] propriedade confere
+      Produto: lim(f·g) = lim f · lim g                       20 = 20   
+   [OK] propriedade confere
+      Potência: lim(fⁿ) = (lim f)ⁿ, com n = 2                 25 = 25   
+   [OK] propriedade confere
+      Quociente: lim(f/g) = lim f / lim g (lim g ≠ 0)       1,25 = 1,25 
+   [OK] propriedade confere
+
+==============================================================================
+MÓDULO 3 — DERIVADAS (Aula 3): regras aplicadas passo a passo
+==============================================================================
+   Regra da constante           d/dx[7] = 0
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Regra da potência            d/dx[x^5] = 5*x**4
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Regra da soma/subtração      d/dx[x^3 - 4*x + 2] = 3*x**2 - 4
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Regra do múltiplo constante  d/dx[5*x^2] = 10*x
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Regra do produto             d/dx[x^2*sin(x)] = x*(x*cos(x) + 2*sin(x))
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Regra do quociente           d/dx[(x^2 + 1)/(x - 3)] = (x**2 - 6*x - 1)/(x - 3)**2
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Regra da cadeia              d/dx[(3*x^2 + 1)^4] = 24*x*(3*x**2 + 1)**3
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Derivada da exponencial      d/dx[exp(2*x)] = 2*exp(2*x)
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Derivada do logaritmo natural d/dx[ln(x^2 + 1)] = 2*x/(x**2 + 1)
+   [OK] regra aplicada e resultado igual ao sympy.diff
+   Derivada trigonométrica      d/dx[cos(3*x)] = -3*sin(3*x)
+   [OK] regra aplicada e resultado igual ao sympy.diff
+
+   Passo a passo de d/dx[x²·sen(x)]:
+   • Regra do produto: (x**2*sin(x))' = x**2*cos(x) + 2*x*sin(x)
+      • Regra da potência: (x**2)' = 2*x
+      • Derivada trigonométrica: (sin(x))' = cos(x)
+
+   f(x) = x³ − 3x em x = 2: f(2) = 2, f'(2) = 9, tangente: y = 9*x - 16
+   [OK] f'(2) = 3·2² − 3 = 9
+   Pontos críticos: [('-1', '2', 'máximo local'), ('1', '-2', 'mínimo local')]
+   (gráfico salvo em docs/img/03_derivada_tangente.png)
+
+==============================================================================
+MÓDULO 4 — INTEGRAIS (Aula 4): regras, substituição, integral definida
+==============================================================================
+   Integral da constante                                ∫ 5 dx = 5*x + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Regra da potência                                    ∫ x^4 dx = x**5/5 + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Regra da soma/subtração                              ∫ 3*x^2 - 2*x + 7 dx = x*(x**2 - x + 7) + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Regra do múltiplo constante                          ∫ 6*x^2 dx = 2*x**3 + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Integral da exponencial                              ∫ exp(x) + 2^x dx = 2**x/log(2) + exp(x) + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Integral trigonométrica                              ∫ sin(x) + cos(x) dx = sin(x) - cos(x) + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Método da substituição                               ∫ 2*x*exp(x^2) dx = exp(x**2) + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Método da substituição                               ∫ cos(3*x + 1) dx = sin(3*x + 1)/3 + C
+   [OK] regra aplicada e F'(x) = f(x)
+   Integral de 1/x                                      ∫ 1/x dx = log(Abs(x)) + C
+   [OK] regra aplicada e F'(x) = f(x)
+
+   Integrais definidas (Teorema Fundamental + conferência numérica):
+   ∫[0,3] x^2      dx = 9      (numérico: 9.00000000, área geométrica: 9.0000)
+   [OK] valor exato = 9 e igual ao numérico
+   ∫[0,pi] sin(x)   dx = 2      (numérico: 2.00000000, área geométrica: 2.0000)
+   [OK] valor exato = 2 e igual ao numérico
+   ∫[-1,1] x^3 - x  dx = 0      (numérico: 0.00000000, área geométrica: 0.5000)
+   [OK] valor exato = 0 e igual ao numérico
+   ∫[1,E] 1/x      dx = 1      (numérico: 1.00000000, área geométrica: 1.0000)
+   [OK] valor exato = 1 e igual ao numérico
+
+   Casos especiais:
+   ∫[-1,1] 1/x        dx = diverge   -> impropria_divergente
+   ∫[0,1] 1/sqrt(x)  dx = 2         -> impropria_convergente
+   ∫[3,0] x^2        dx = −9        -> propria
+   ∫[2,2] x^2        dx = 0         -> nula
+   [OK] ∫₋₁¹ 1/x dx diverge
+   [OK] ∫₀¹ 1/√x dx converge para 2
+   (gráfico salvo em docs/img/04_integral_area.png)
+   (gráfico salvo em docs/img/04_riemann.png)
+
+==============================================================================
+RESUMO
+==============================================================================
+   Todas as conferências passaram: os quatro módulos estão funcionando.

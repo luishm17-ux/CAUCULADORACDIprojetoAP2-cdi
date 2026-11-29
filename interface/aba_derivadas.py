@@ -79,7 +79,7 @@ def _calculadora() -> None:
         )
 
     st.subheader("Derivada em um ponto e reta tangente")
-    a = campo_numero("Ponto x = a", "1", "deriv_ponto")
+    a = campo_numero("Ponto x = a", "2", "deriv_ponto")
     janela = st.slider("Largura da janela do gráfico", 1.0, 12.0, 6.0, 0.5, key="deriv_janela")
     tangente = None
     if a is not None:

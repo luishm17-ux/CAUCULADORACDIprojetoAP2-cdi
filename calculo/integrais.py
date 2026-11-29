@@ -444,7 +444,7 @@ def integral_definida(expr: sp.Expr, a, b) -> ResultadoDefinida:
         )
     else:
         resultado.explicacao.append(
-            f"Teorema Fundamental do Cálculo: ∫ₐᵇ f(x) dx = F(b) − F(a), com F(x) = {sp.sstr(F)}."
+            f"Teorema Fundamental do Cálculo: ∫ₐᵇ f(x) dx = F(b) − F(a), com F(x) = {sp.sstr(F).replace('**', '^')}."
         )
         fa, fb = float(a), float(b)
         numerico = _numerico(expr, fa, fb)
