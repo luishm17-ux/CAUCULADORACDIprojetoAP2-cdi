@@ -17,20 +17,16 @@ from calculo.funcoes import (
     tabela_de_valores,
 )
 
-from .componentes import campo_funcao, erros_amigaveis, mostrar_figura
+from .componentes import campo_funcao, erros_amigaveis, mostrar_figura, seletor
+from .estilo import passo
 
 
 def render() -> None:
-    st.header("Aula 1 — Funções")
-    st.write(
-        "Escolha um tipo de função (ou digite a sua) e veja a expressão, o **domínio**, a **imagem**, "
-        "as raízes, a tabela de valores e o gráfico."
-    )
-    modo = st.radio(
-        "O que você quer fazer?",
+    passo(2, "Informe os valores", "escolha como quer trabalhar")
+    modo = seletor(
+        "Modo",
         ["Catálogo de tipos de função", "Analisar a minha função", "Comparar os 8 tipos"],
-        horizontal=True,
-        key="funcoes_modo",
+        "funcoes_modo",
     )
     with erros_amigaveis():
         if modo == "Catálogo de tipos de função":
@@ -73,7 +69,7 @@ def _minha_funcao() -> None:
 
 
 def _comparar() -> None:
-    st.write("Os oito tipos exigidos na Aula 1, com parâmetros padrão, lado a lado:")
+    passo(3, "Resultado", "os oito tipos, com parâmetros padrão, lado a lado")
     resultados = catalogo_padrao()
     tabela = pd.DataFrame(
         {
@@ -88,6 +84,7 @@ def _comparar() -> None:
 
 
 def _mostrar(r: ResultadoFuncao, janela: tuple[float, float], chave: str) -> None:
+    passo(3, "Resultado")
     st.latex("f(x) = " + r.latex)
     c1, c2, c3 = st.columns(3)
     c1.metric("Tipo", r.tipo)

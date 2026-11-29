@@ -15,10 +15,13 @@ from .componentes import (
     campo_funcao,
     campo_numero,
     erros_amigaveis,
+    latex_integrando,
     mostrar_figura,
     mostrar_passos,
     selo_verificacao,
+    seletor,
 )
+from .estilo import passo
 
 EXEMPLOS_RAPIDOS = {
     "Polinômio (potência + soma)": "3*x^2 - 2*x + 7",
@@ -32,24 +35,22 @@ EXEMPLOS_RAPIDOS = {
 
 def _titulo_passo(p) -> str:
     v = sp.latex(p.variavel)
-    return r"\int " + sp.latex(p.integrando) + rf"\,d{v} = " + sp.latex(p.resultado) + " + C"
+    return r"\int " + latex_integrando(p.integrando) + rf"\,d{v} = " + sp.latex(p.resultado) + " + C"
 
 
 def render() -> None:
-    st.header("Aula 4 — Integrais")
-    st.write(
-        "Integrais **indefinidas** (com passo a passo das regras) e **definidas** (área, Teorema Fundamental, "
-        "conferência numérica)."
+    passo(2, "Informe os valores", "escolha o tipo de integral")
+    modo = seletor(
+        "Modo",
+        ["Integral indefinida", "Integral definida e área", "Ver as regras, uma por uma"],
+        "integrais_modo",
     )
-    abas = st.tabs(["Integral indefinida", "Integral definida e área", "As regras, uma por uma"])
-    with abas[0]:
-        with erros_amigaveis():
+    with erros_amigaveis():
+        if modo == "Integral indefinida":
             _indefinida()
-    with abas[1]:
-        with erros_amigaveis():
+        elif modo == "Integral definida e área":
             _definida()
-    with abas[2]:
-        with erros_amigaveis():
+        else:
             _demonstracoes()
 
 
@@ -62,8 +63,9 @@ def _indefinida() -> None:
     expr = campo_funcao("f(x)", padrao, f"integ_f_{escolha}")
     if expr is None:
         return
+    passo(3, "Resultado")
     r = I.integrar_com_passos(expr)
-    st.latex(r"\int " + sp.latex(expr) + r"\,dx = " + sp.latex(r.primitiva) + " + C")
+    st.latex(r"\int " + latex_integrando(expr) + r"\,dx = " + sp.latex(r.primitiva) + " + C")
     selo_verificacao(
         r.verificada,
         "Conferido: derivando a primitiva obtemos de volta o integrando (F′(x) = f(x)).",
@@ -89,9 +91,10 @@ def _definida() -> None:
         b = campo_numero("Limite superior b", "3", "def_b")
     if expr is None or a is None or b is None:
         return
+    passo(3, "Resultado")
     r = I.integral_definida(expr, a, b)
 
-    st.latex(rf"\int_{{{sp.latex(a)}}}^{{{sp.latex(b)}}} {sp.latex(expr)}\,dx = " + (r"\text{diverge}" if r.tipo == "impropria_divergente" else sp.latex(r.valor)))
+    st.latex(rf"\int_{{{sp.latex(a)}}}^{{{sp.latex(b)}}} {latex_integrando(expr)}\,dx = " + (r"\text{diverge}" if r.tipo == "impropria_divergente" else sp.latex(r.valor)))
     for linha in r.explicacao:
         st.markdown("- " + linha)
 

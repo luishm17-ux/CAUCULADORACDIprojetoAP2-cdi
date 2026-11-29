@@ -23,20 +23,17 @@ from .componentes import (
     erros_amigaveis,
     mostrar_figura,
     selecionar_exemplo,
+    seletor,
 )
+from .estilo import passo
 
 
 def render() -> None:
-    st.header("Aula 2 — Limites")
-    st.write(
-        "Calcule limites **pelos dois lados** e no infinito, descubra quando o limite **não existe** e "
-        "classifique a continuidade."
-    )
-    modo = st.radio(
-        "O que você quer fazer?",
+    passo(2, "Informe os valores", "escolha como quer trabalhar")
+    modo = seletor(
+        "Modo",
         ["Limite de uma função", "Função definida por partes", "Propriedades dos limites"],
-        horizontal=True,
-        key="limites_modo",
+        "limites_modo",
     )
     with erros_amigaveis():
         if modo == "Limite de uma função":
@@ -62,6 +59,7 @@ def _limite_simples() -> None:
         ponto = campo_numero("x tende a", exemplo["ponto"] if exemplo else "1", f"limites_a_{sufixo}", infinito=True)
     if expr is None or ponto is None:
         return
+    passo(3, "Resultado")
     with st.spinner("Calculando…"):
         r = calcular_limite(expr, ponto)
     _mostrar(r, chave=sufixo)
@@ -82,6 +80,7 @@ def _por_partes() -> None:
         valor = st.number_input("Valor de f(a)", value=2.0, step=0.5, key="partes_fa")
     if g is None or h is None or a is None:
         return
+    passo(3, "Resultado")
     r = calcular_limite_por_partes(g, h, a, sp.nsimplify(valor, rational=True) if valor is not None else None)
     _mostrar(r, chave="partes")
 
@@ -97,6 +96,7 @@ def _propriedades() -> None:
         a = campo_numero("x tende a", "2", "prop_a")
     if f is None or g is None or a is None:
         return
+    passo(3, "Resultado")
     linhas = verificar_propriedades(f, g, a)
     st.dataframe(
         pd.DataFrame(
@@ -114,7 +114,7 @@ def _propriedades() -> None:
 # --------------------------------------------------------------------------- #
 
 
-def _latex_limite(r: ResultadoLimite) -> str:
+def latex_do_limite(r: ResultadoLimite) -> str:
     pedido = sp.Limit(r.expr, x, r.ponto) if not isinstance(r.expr, sp.Piecewise) else None
     inicio = sp.latex(pedido) if pedido is not None else rf"\lim_{{x \to {sp.latex(r.ponto)}}} f(x)"
     if r.status == "existe":
@@ -129,7 +129,7 @@ def _latex_limite(r: ResultadoLimite) -> str:
 
 
 def _mostrar(r: ResultadoLimite, chave: str) -> None:
-    st.latex(_latex_limite(r))
+    st.latex(latex_do_limite(r))
     if r.status == "existe":
         st.success(f"O limite **existe** e vale {r.resultado_texto}.")
     elif r.status == "infinito":

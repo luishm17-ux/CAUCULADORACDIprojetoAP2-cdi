@@ -31,6 +31,20 @@ def erros_amigaveis():
         )
 
 
+def seletor(rotulo: str, opcoes: list[str], chave: str) -> str:
+    """Escolha única em forma de botões (pílulas). Nunca devolve ``None``."""
+    escolhido = st.segmented_control(
+        rotulo, opcoes, default=opcoes[0], key=chave, label_visibility="collapsed"
+    )
+    return escolhido if escolhido in opcoes else opcoes[0]
+
+
+def latex_integrando(expr: sp.Expr) -> str:
+    """LaTeX do integrando; soma/subtração ganham parênteses: ∫ (x² + 1) dx."""
+    texto = sp.latex(expr)
+    return rf"\left({texto}\right)" if isinstance(expr, sp.Add) else texto
+
+
 def mostrar_figura(fig) -> None:
     st.pyplot(fig)
     plt.close(fig)

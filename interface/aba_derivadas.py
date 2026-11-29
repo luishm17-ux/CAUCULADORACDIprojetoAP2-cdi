@@ -18,7 +18,9 @@ from .componentes import (
     mostrar_figura,
     mostrar_passos,
     selo_verificacao,
+    seletor,
 )
+from .estilo import passo
 
 EXEMPLOS_RAPIDOS = {
     "Polinômio (potência + soma)": "x^3 - 3*x + 2",
@@ -30,17 +32,11 @@ EXEMPLOS_RAPIDOS = {
 
 
 def render() -> None:
-    st.header("Aula 3 — Derivadas")
-    st.write(
-        "O programa aplica **as regras de derivação uma a uma** (e mostra o passo a passo), "
-        "depois confere o resultado com o SymPy."
-    )
-    abas = st.tabs(["Calculadora", "As regras, uma por uma"])
-    with abas[0]:
-        with erros_amigaveis():
+    modo = seletor("Modo", ["Calcular uma derivada", "Ver as regras, uma por uma"], "derivadas_modo")
+    with erros_amigaveis():
+        if modo == "Calcular uma derivada":
             _calculadora()
-    with abas[1]:
-        with erros_amigaveis():
+        else:
             _demonstracoes()
 
 
@@ -48,6 +44,7 @@ def render() -> None:
 
 
 def _calculadora() -> None:
+    passo(2, "Informe os valores", "digite f(x) ou escolha um exemplo")
     escolha = st.selectbox("Exemplo pronto", ["— digitar a minha —", *EXEMPLOS_RAPIDOS], key="deriv_exemplo")
     padrao = EXEMPLOS_RAPIDOS.get(escolha, "x^3 - 3*x + 2")
     c1, c2 = st.columns([4, 1])
@@ -58,6 +55,7 @@ def _calculadora() -> None:
     if expr is None:
         return
 
+    passo(3, "Resultado")
     resultado = D.derivar_com_passos(expr)
     st.latex(r"f(x) = " + sp.latex(expr))
     if ordem == 1:
