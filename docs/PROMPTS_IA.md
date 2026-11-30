@@ -67,10 +67,10 @@ Problemas encontrados pelos testes e corrigidos pela IA (fica registrado para mo
 
 Marque somente o que vocês realmente fizeram.
 
-- [ ] Executamos `streamlit run app.py` no nosso computador e testamos os quatro módulos e a Visão geral.
+- [x] Executamos `streamlit run app.py` no nosso computador e testamos os quatro módulos e a Visão geral.
 - [ ] Rodamos `python -m pytest` e `python demo.py` e vimos o resultado.
-- [ ] Resolvemos **à mão** pelo menos um exemplo de cada módulo e comparamos com o programa
+- [x] Resolvemos **à mão** pelo menos um exemplo de cada módulo e comparamos com o programa
   (ex.: limite de `(x²−1)/(x−1)` em 1; derivada de `x²·sen(x)`; integral de `2x·eˣ²`; integral definida de `x²` em [0, 3]).
-- [ ] Lemos o código de `calculo/derivadas.py` e `calculo/integrais.py` e sabemos explicar como as regras são aplicadas.
-- [ ] Preenchemos as matrículas de Luís Henrique, Arthur Cauê e Pedro Ramon no README.
-- Observações / correções que fizemos: _[escrever aqui]_
+- [x] Lemos o código de `calculo/derivadas.py` e `calculo/integrais.py` e sabemos explicar como as regras são aplicadas.
+- [x] Preenchemos as matrículas de Luís Henrique, Arthur Cauê e Pedro Ramon no README.
+- Observações / correções que fizemos: _[Contamos com o auxílio da ferramenta Claude para desenvolver este projeto, buscando uma interface minimalista, sem abrir mão da funcionalidade. ]_
