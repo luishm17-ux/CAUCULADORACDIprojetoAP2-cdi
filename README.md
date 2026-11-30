@@ -13,9 +13,9 @@ Além dos quatro módulos, o modo **Visão geral** resolve uma única função n
 
 | Nome | Matrícula |
 |------|-----------|
-| Luís Henrique | _[matrícula]_ |
-| Arthur Cauê | _[matrícula]_ |
-| Pedro Ramon | _[matrícula]_ |
+| Luís Henrique | _[2026203595]_ |
+| Arthur Cauê | _[2026203618]_ |
+| Pedro Ramon | _[2026203536]_ |
 
 Turma B — segunda-feira, 19h–22h15.
 
@@ -53,12 +53,12 @@ streamlit run app.py               # abre o aplicativo em http://localhost:8501
 Outras formas de executar e validar:
 
 ```bash
-python demo.py                     # roda os 4 módulos no terminal, com 43 conferências automáticas
-python demo.py --imagens           # idem e salva os gráficos em docs/img/
+python app.py                     # roda os 4 módulos no terminal, com 43 conferências automáticas
+python app.py --imagens           # idem e salva os gráficos em docs/img/
 python -m pytest                   # 164 testes (módulos + interface)
 ```
 
-A saída completa do `demo.py` está em [`docs/saida_demo.txt`](docs/saida_demo.txt).
+A saída completa do `demo.py` está em [`docs/saida_demo.txt`](docs/saida_app.txt).
 
 ## Arquitetura
 
@@ -83,7 +83,7 @@ projeto-cdi/
 └── docs/                      saída do demo, capturas de tela e registro de uso de IA
 ```
 
-A lógica (`calculo/`) não conhece o Streamlit; por isso pode ser testada sozinha e usada pelo `demo.py`.
+A lógica (`calculo/`) não conhece o Streamlit; por isso pode ser testada sozinha e usada pelo `app.py`.
 
 ## Os quatro módulos
 
@@ -198,10 +198,9 @@ limites iguais (0), limites invertidos (troca de sinal), função que muda de si
 
 ## Uso de Inteligência Artificial
 
-**Este projeto foi desenvolvido com apoio de IA (Claude, da Anthropic).** O registro completo — ferramenta, objetivo,
-prompts, resultado, ajustes e validação — está em [`docs/PROMPTS_IA.md`](docs/PROMPTS_IA.md). Os commits feitos com
-a IA trazem a linha `Co-Authored-By`. Todo resultado matemático é conferido por testes automatizados e deve ser
-revisado pelos integrantes, que respondem pelo domínio da solução.
+**Este projeto foi desenvolvido com apoio de IA (Claude, da Anthropic).** O desenvolvimento contou com o auxílio do Claude (Anthropic). As informações sobre o uso da ferramenta, os prompts, os ajustes e a validação estão no arquivo [PROMPTS_IA.md](docs/PROMPTS_IA.md).
+
+Os commits realizados com esse apoio possuem a identificação Co-Authored-By. Os cálculos passam por testes automatizados, e cabe aos integrantes revisar os resultados e compreender o funcionamento do código.
 
 ## Limitações conhecidas
 
