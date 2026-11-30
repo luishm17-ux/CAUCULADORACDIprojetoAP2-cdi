@@ -16,6 +16,7 @@ Além dos quatro módulos, o modo **Visão geral** resolve uma única função n
 | Luís Henrique | _[2026203595]_ |
 | Arthur Cauê | _[2026203618]_ |
 | Pedro Ramon | _[2026203536]_ |
+| Marcos Vinicius | _[2026203642]_ |
 
 Turma B — segunda-feira, 19h–22h15.
 
